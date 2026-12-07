@@ -1,5 +1,182 @@
-test1
-test2
-test4
-test3
-test5
+PlacementADDA@DESKTOP-D7TIQDP MINGW64 /d/gitpractice/gittest (main)
+$ git branch
+* main
+
+PlacementADDA@DESKTOP-D7TIQDP MINGW64 /d/gitpractice/gittest (main)
+$ git branch dev
+
+PlacementADDA@DESKTOP-D7TIQDP MINGW64 /d/gitpractice/gittest (main)
+$ git branch
+  dev
+* main
+
+PlacementADDA@DESKTOP-D7TIQDP MINGW64 /d/gitpractice/gittest (main)
+$ git checkout dev
+Switched to branch 'dev'
+
+PlacementADDA@DESKTOP-D7TIQDP MINGW64 /d/gitpractice/gittest (dev)
+$ git status
+On branch dev
+nothing to commit, working tree clean
+
+PlacementADDA@DESKTOP-D7TIQDP MINGW64 /d/gitpractice/gittest (dev)
+$ git checkout main
+Switched to branch 'main'
+Your branch is up to date with 'origin/main'.
+
+PlacementADDA@DESKTOP-D7TIQDP MINGW64 /d/gitpractice/gittest (main)
+$ git switch dev
+Switched to branch 'dev'
+
+PlacementADDA@DESKTOP-D7TIQDP MINGW64 /d/gitpractice/gittest (dev)
+$ git checkout -b qa
+Switched to a new branch 'qa'
+
+PlacementADDA@DESKTOP-D7TIQDP MINGW64 /d/gitpractice/gittest (qa)
+$ git branch -m qa qa-dev
+
+PlacementADDA@DESKTOP-D7TIQDP MINGW64 /d/gitpractice/gittest (qa-dev)
+$ git branch -d qa-dev
+error: cannot delete branch 'qa-dev' used by worktree at 'D:/gitpractice/gitte
+st'
+
+PlacementADDA@DESKTOP-D7TIQDP MINGW64 /d/gitpractice/gittest (qa-dev)
+$ git switch dev
+Switched to branch 'dev'
+
+PlacementADDA@DESKTOP-D7TIQDP MINGW64 /d/gitpractice/gittest (dev)
+$ git branch -d qa-dev
+Deleted branch qa-dev (was 53012cd).
+
+PlacementADDA@DESKTOP-D7TIQDP MINGW64 /d/gitpractice/gittest (dev)
+$ git branch -D dev
+error: cannot delete branch 'dev' used by worktree at 'D:/gitpractice/gittest'
+
+PlacementADDA@DESKTOP-D7TIQDP MINGW64 /d/gitpractice/gittest (dev)
+$ git switch main
+Switched to branch 'main'
+Your branch is up to date with 'origin/main'.
+
+PlacementADDA@DESKTOP-D7TIQDP MINGW64 /d/gitpractice/gittest (main)
+$ git fetch
+
+PlacementADDA@DESKTOP-D7TIQDP MINGW64 /d/gitpractice/gittest (main)
+$ git branch -r
+  origin/main
+
+PlacementADDA@DESKTOP-D7TIQDP MINGW64 /d/gitpractice/gittest (main)
+$ git branch -a
+  dev
+* main
+  remotes/origin/main
+
+PlacementADDA@DESKTOP-D7TIQDP MINGW64 /d/gitpractice/gittest (main)
+$ git switch dev
+Switched to branch 'dev'
+
+PlacementADDA@DESKTOP-D7TIQDP MINGW64 /d/gitpractice/gittest (dev)
+$ git touch abc.txt
+git: 'touch' is not a git command. See 'git --help'.
+
+PlacementADDA@DESKTOP-D7TIQDP MINGW64 /d/gitpractice/gittest (dev)
+$ touch abc.txt
+
+PlacementADDA@DESKTOP-D7TIQDP MINGW64 /d/gitpractice/gittest (dev)
+$ abc.txt
+bash: abc.txt: command not found
+
+PlacementADDA@DESKTOP-D7TIQDP MINGW64 /d/gitpractice/gittest (dev)
+$ notepad abc.txt
+
+PlacementADDA@DESKTOP-D7TIQDP MINGW64 /d/gitpractice/gittest (dev)
+$ git status
+On branch dev
+Untracked files:
+  (use "git add <file>..." to include in what will be committed)
+        abc.txt
+
+nothing added to commit but untracked files present (use "git add" to track)
+
+PlacementADDA@DESKTOP-D7TIQDP MINGW64 /d/gitpractice/gittest (dev)
+$ git add .
+
+PlacementADDA@DESKTOP-D7TIQDP MINGW64 /d/gitpractice/gittest (dev)
+$ git commit -m "dev"
+[dev 3e8f599] dev
+ 1 file changed, 3 insertions(+)
+ create mode 100644 abc.txt
+
+PlacementADDA@DESKTOP-D7TIQDP MINGW64 /d/gitpractice/gittest (dev)
+$ git push -u origin dev
+Enumerating objects: 4, done.
+Counting objects: 100% (4/4), done.
+Delta compression using up to 4 threads
+Compressing objects: 100% (2/2), done.
+Writing objects: 100% (3/3), 292 bytes | 292.00 KiB/s, done.
+Total 3 (delta 1), reused 0 (delta 0), pack-reused 0 (from 0)
+remote: Resolving deltas: 100% (1/1), completed with 1 local object.
+remote:
+remote: Create a pull request for 'dev' on GitHub by visiting:
+remote:      https://github.com/kamalraj20390/gittest/pull/new/dev
+remote:
+To https://github.com/kamalraj20390/gittest.git
+ * [new branch]      dev -> dev
+branch 'dev' set up to track 'origin/dev'.
+
+PlacementADDA@DESKTOP-D7TIQDP MINGW64 /d/gitpractice/gittest (dev)
+$ git branch -r
+  origin/dev
+  origin/main
+
+PlacementADDA@DESKTOP-D7TIQDP MINGW64 /d/gitpractice/gittest (dev)
+$ -git log
+bash: -git: command not found
+
+PlacementADDA@DESKTOP-D7TIQDP MINGW64 /d/gitpractice/gittest (dev)
+commit 3e8f5993f44204eb0dbab288ca924b6e72e8da8c (HEAD -> dev, origin/dev)
+Author: kamal <kamalraj20390@gmail.com>
+Date:   Mon Dec 7 17:36:46 2026 +0530
+
+    dev
+
+commit 53012cd47bb48da89cde1c98abefed5e31dd25e6 (origin/main, main)
+Merge: 4fd2ffc f75594a
+Author: kamal <kamalraj20390@gmail.com>
+Date:   Fri Dec 4 17:34:44 2026 +0530
+
+    Merge branch 'main' of https://github.com/kamalraj20390/gittest
+
+commit 4fd2ffcce8cf3327895b6087d37b8c87e35f38a1
+Author: kamal <kamalraj20390@gmail.com>
+Date:   Fri Dec 4 17:34:22 2026 +0530
+
+    working on test for src
+
+commit f75594a3082acf54b00dc6ad8113fa7e9b37f338
+Author: Brajendra Kushwaha <brajendrakushwaha854@gmail.com>
+Date:   Fri Dec 4 17:33:07 2026 +0530
+:...skipping...
+commit 3e8f5993f44204eb0dbab288ca924b6e72e8da8c (HEAD -> dev, origin/dev)
+commit 3e8f5993f44204eb0dbab288ca924b6e72e8da8c (HEAD -> dev, origin/dev)
+Author: kamal <kamalraj20390@gmail.com>
+Date:   Mon Dec 7 17:36:46 2026 +0530
+
+    dev
+
+commit 53012cd47bb48da89cde1c98abefed5e31dd25e6 (origin/main, main)
+Merge: 4fd2ffc f75594a
+Author: kamal <kamalraj20390@gmail.com>
+Date:   Fri Dec 4 17:34:44 2026 +0530
+
+    Merge branch 'main' of https://github.com/kamalraj20390/gittest
+
+commit 4fd2ffcce8cf3327895b6087d37b8c87e35f38a1
+Author: kamal <kamalraj20390@gmail.com>
+Date:   Fri Dec 4 17:34:22 2026 +0530
+
+    working on test for src
+
+commit f75594a3082acf54b00dc6ad8113fa7e9b37f338
+Author: Brajendra Kushwaha <brajendrakushwaha854@gmail.com>
+Date:   Fri Dec 4 17:33:07 2026 +0530
+:
